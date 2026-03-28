@@ -1,0 +1,245 @@
+.course-detail-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.course-header {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  margin-top: -85px;
+}
+
+.header-overlay {
+  background: linear-gradient(to right, var(--bg-primary) 20%, rgba(10, 10, 15, 0.8) 100%);
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  padding: 100px 5% 40px;
+}
+
+.header-content {
+  max-width: 60%;
+}
+
+.course-breadcrumbs {
+  font-size: 0.85rem;
+  color: var(--accent-secondary);
+  margin-bottom: 24px;
+}
+
+.course-breadcrumbs a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.header-content h1 {
+  font-size: 3rem;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+
+.course-desc-large {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.course-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.course-body {
+  display: flex;
+  padding: 48px 5%;
+  gap: 48px;
+  position: relative;
+}
+
+.course-main {
+  flex: 1;
+  max-width: 800px;
+}
+
+.what-you-learn {
+  padding: 32px;
+  margin-bottom: 48px;
+}
+
+.what-you-learn h2 {
+  margin-bottom: 24px;
+  font-size: 1.8rem;
+}
+
+.learning-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  list-style: none;
+}
+
+.learning-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.5;
+}
+
+.check-icon {
+  color: var(--accent-secondary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.course-curriculum h2 {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.curriculum-meta {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.curriculum-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.lesson-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--glass-border);
+  transition: background-color 0.2s;
+}
+
+.lesson-item:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.lesson-item:last-child {
+  border-bottom: none;
+}
+
+.lesson-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lesson-icon {
+  color: var(--accent-primary);
+}
+
+.lesson-duration {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.course-sidebar-wrapper {
+  width: 380px;
+  position: relative;
+}
+
+.course-sidebar {
+  position: sticky;
+  top: 100px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+  border: 1px solid rgba(109, 40, 217, 0.3);
+}
+
+.sidebar-preview {
+  position: relative;
+  height: 200px;
+  cursor: pointer;
+}
+
+.sidebar-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play-btn-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--accent-gradient);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 0 20px rgba(109, 40, 217, 0.5);
+  transition: transform 0.2s;
+}
+
+.sidebar-preview:hover .play-btn-circle {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.sidebar-content {
+  padding: 24px;
+}
+
+.price-tag {
+  font-size: 2.5rem;
+  margin-bottom: 24px;
+  font-weight: 800;
+}
+
+.course-includes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.course-includes li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1024px) {
+  .course-body {
+    flex-direction: column;
+  }
+  .course-sidebar-wrapper {
+    width: 100%;
+    order: -1;
+  }
+  .course-sidebar {
+    position: static;
+  }
+  .header-content {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .learning-list {
+    grid-template-columns: 1fr;
+  }
+  .header-overlay {
+    background: linear-gradient(to top, var(--bg-primary) 0%, rgba(10, 10, 15, 0.7) 100%);
+  }
+}
