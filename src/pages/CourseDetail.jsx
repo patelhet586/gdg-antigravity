@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
-import { Star, Clock, Video, FileText, CheckCircle } from 'lucide-react';
+import { PlayCircle, Clock, BookOpen, Star, Check } from 'lucide-react';
 import { mockCourses } from '../data/mockData';
 import Button from '../components/Button';
 import './CourseDetail.css';
@@ -10,90 +10,83 @@ const CourseDetail = () => {
 
   return (
     <div className="course-detail-page">
-      {/* Course Header Banner */}
-      <section className="course-header" style={{ backgroundImage: `url(${course.thumbnail})` }}>
-        <div className="header-overlay">
-          <div className="header-content">
-            <div className="course-breadcrumbs">
-              <Link to="/">Home</Link> &gt; <span>{course.tags[0]}</span> &gt; <span>{course.title}</span>
-            </div>
-            <h1>{course.title}</h1>
-            <p className="course-desc-large">{course.description}</p>
-            
-            <div className="course-meta">
-              <span className="badge">Best Seller</span>
-              <div className="rating">
-                <span className="rating-value">{course.rating}</span>
-                <Star size={16} className="star-icon" fill="currentColor" />
-                <span className="reviews">({course.reviews} ratings)</span>
+      {/* Hero Banner Area */}
+      <div className="course-hero-banner" style={{ backgroundImage: `url(${course.thumbnail})` }}>
+         <div className="banner-overlay"></div>
+      </div>
+
+      {/* Main Content Overlapping Card */}
+      <main className="course-main-content">
+        <div className="course-header-info">
+           <span className="course-category-badge">{course.tags[0]}</span>
+           <h1 className="display-font">{course.title}</h1>
+           <p className="course-lead-desc">{course.description}</p>
+           
+           <div className="course-meta-row">
+              <div className="meta-item">
+                 <img src={`https://ui-avatars.com/api/?name=${course.instructor}&background=random`} alt="" className="instructor-avatar" />
+                 <span>{course.instructor}</span>
               </div>
-              <div className="instructor-meta">Created by <strong>{course.instructor}</strong></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Content Area */}
-      <section className="course-body">
-        <div className="course-main">
-          <div className="what-you-learn glass-panel">
-            <h2>What you'll learn</h2>
-            <ul className="learning-list">
-              <li><CheckCircle size={20} className="check-icon" /> Build robust scalable applications from scratch</li>
-              <li><CheckCircle size={20} className="check-icon" /> Master the fundamentals and advanced topics</li>
-              <li><CheckCircle size={20} className="check-icon" /> Deploy your projects to production effortlessly</li>
-              <li><CheckCircle size={20} className="check-icon" /> Create visually stunning user interfaces</li>
-            </ul>
-          </div>
-
-          <div className="course-curriculum">
-            <h2>Course Content</h2>
-            <div className="curriculum-meta">
-              <span>{course.lessons.length} sections</span> • <span>{course.lessons.length * 3} lectures</span> • <span>4h 30m total length</span>
-            </div>
-            
-            <div className="curriculum-list glass-panel">
-              {course.lessons.map((lesson, idx) => (
-                <div key={lesson.id} className="lesson-item">
-                  <div className="lesson-info">
-                    <Video size={18} className="lesson-icon" />
-                    <span className="lesson-title">{idx + 1}. {lesson.title}</span>
-                  </div>
-                  <span className="lesson-duration">{lesson.duration}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+              <div className="meta-item">
+                 <Star size={16} fill="currentColor" className="meta-icon star" />
+                 <span>{course.rating} ({course.reviews} reviews)</span>
+              </div>
+              <div className="meta-item">
+                 <Clock size={16} className="meta-icon" />
+                 <span>12 hours of content</span>
+              </div>
+           </div>
         </div>
 
-        {/* Floating Sidebar */}
-        <div className="course-sidebar-wrapper">
-          <div className="course-sidebar glass-panel">
-            <div className="sidebar-preview">
-              <img src={course.thumbnail} alt={course.title} />
-              <div className="play-btn-circle"><Video size={32} /></div>
-            </div>
-            <div className="sidebar-content">
-              <h2 className="price-tag">${course.price}</h2>
-              <Link to={`/learn/${course.id}`} style={{textDecoration: 'none'}}>
-                <Button variant="primary" style={{ width: '100%', marginBottom: '16px', padding: '16px' }}>
-                  Enroll Now
-                </Button>
-              </Link>
-              <Button variant="secondary" style={{ width: '100%', marginBottom: '24px' }}>
-                Try for Free
-              </Button>
-              
-              <ul className="course-includes">
-                <li><Video size={16} /> 4.5 hours on-demand video</li>
-                <li><FileText size={16} /> 12 downloadable resources</li>
-                <li><Clock size={16} /> Full lifetime access</li>
-                <li><CheckCircle size={16} /> Certificate of completion</li>
-              </ul>
-            </div>
-          </div>
+        <div className="course-body-grid">
+           <div className="course-curriculum">
+              <h2 className="section-title">Curriculum</h2>
+              <div className="lesson-list">
+                 {course.lessons?.map((lesson, idx) => (
+                    <div key={lesson.id} className="lesson-row">
+                       <div className="lesson-icon-wrapper">
+                         {idx === 0 ? <PlayCircle size={20} className="active-icon" /> : <BookOpen size={20} />}
+                       </div>
+                       <div className="lesson-details">
+                          <h4>{lesson.title}</h4>
+                          <span>{lesson.duration}</span>
+                       </div>
+                    </div>
+                 ))}
+                 {/* Added dummy lessons to preview the expanded list */}
+                 <div className="lesson-row locked">
+                    <div className="lesson-icon-wrapper"><BookOpen size={20} /></div>
+                    <div className="lesson-details"><h4>Advanced Mechanics</h4><span>35:00</span></div>
+                 </div>
+                 <div className="lesson-row locked">
+                    <div className="lesson-icon-wrapper"><BookOpen size={20} /></div>
+                    <div className="lesson-details"><h4>Final Synthesis Project</h4><span>1:20:00</span></div>
+                 </div>
+              </div>
+           </div>
+
+           <div className="course-enroll-card">
+              <div className="enroll-sticky">
+                 <h2 className="price-tag">${course.price}</h2>
+                 <p className="guarantee">30-Day Money-Back Guarantee</p>
+                 <Link to="/player">
+                    <Button variant="primary" style={{ width: '100%', marginBottom: '16px' }}>Enroll Now</Button>
+                 </Link>
+                 <Button variant="outline" style={{ width: '100%' }}>Add to Wishlist</Button>
+
+                 <div className="includes-list">
+                    <h4>This masterclass includes:</h4>
+                    <ul>
+                       <li><Check size={16}/> 12 hours on-demand video</li>
+                       <li><Check size={16}/> 15 peer-reviewed assignments</li>
+                       <li><Check size={16}/> Certificate of completion</li>
+                       <li><Check size={16}/> Lifetime access</li>
+                    </ul>
+                 </div>
+              </div>
+           </div>
         </div>
-      </section>
+      </main>
     </div>
   );
 };

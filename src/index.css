@@ -1,20 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&display=swap');
 
 :root {
-  /* Light Mode Palette */
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8f9fa;
-  --text-primary: #1a1a24;
-  --text-secondary: #64748b;
+  /* Editorial Palette */
+  --bg-primary: #ffffff; /* mapped to surface-container-lowest / base */
+  --bg-secondary: #faf8ff; /* mapped to surface */
+  --text-primary: #191b23; /* mapped to on-surface */
+  --text-secondary: #596373; /* mapped to on-secondary-container / outline */
+  
+  /* Tonal Nesting (Stitch Specs) */
+  --surface: #faf8ff;
+  --surface-low: #f2f3fe;
+  --surface-container: #ededf8;
+  --surface-high: #e7e7f2;
+  --surface-lowest: #ffffff;
   
   /* Vibrant Accents */
-  --accent-primary: #004de6;
-  --accent-secondary: #003bb3;
-  --accent-gradient: linear-gradient(135deg, #004de6, #2d73ff);
+  --accent-primary: #0040a1; /* primary */
+  --accent-secondary: #0056d2; /* primary-container */
+  --accent-gradient: linear-gradient(135deg, #0040a1 0%, #0056d2 100%);
   
   /* Utilities */
   --glass-bg: rgba(255, 255, 255, 0.85);
-  --glass-border: rgba(0, 0, 0, 0.05);
+  --glass-border: rgba(0, 0, 0, 0.05); /* Optional, standard rule is no-line */
+  --ghost-border: rgba(0, 64, 161, 0.2);
 }
 
 * {
@@ -25,9 +33,14 @@
 
 body {
   font-family: 'Inter', sans-serif;
-  background-color: var(--bg-primary);
+  background-color: var(--surface);
   color: var(--text-primary);
   min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6, .display-font {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.02em;
 }
 
 .app-container {

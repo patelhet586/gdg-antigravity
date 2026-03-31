@@ -1,8 +1,8 @@
 .btn {
-  padding: 12px 24px;
-  border-radius: 30px; /* Pill shape for buttons as shown in design */
+  padding: 0.85rem 1.7rem;
+  border-radius: 9999px; /* full rounded */
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   cursor: pointer;
   transition: all 0.2s ease;
   border: none;
@@ -15,30 +15,31 @@
 
 .btn-primary {
   background: var(--accent-primary);
-  color: white;
+  color: white; /* on_primary */
 }
 
 .btn-primary:hover {
   background: var(--accent-secondary);
   transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 64, 161, 0.15); /* tonal ambient shadow */
 }
 
 .btn-secondary {
-  background: white;
-  color: var(--accent-primary);
-  border: 1px solid var(--accent-primary);
+  background: #d6e0f3; /* secondary_container */
+  color: #596373; /* on_secondary_container */
 }
 
 .btn-secondary:hover {
-  background: #f0f4ff;
+  background: #cdd8eb;
   transform: translateY(-2px);
 }
 
 .btn-outline {
   background: transparent;
   color: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
 }
 
 .btn-outline:hover {
-  background: rgba(0, 77, 230, 0.05);
+  background: rgba(0, 64, 161, 0.05); /* ghost border hover */
 }

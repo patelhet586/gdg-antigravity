@@ -1,62 +1,75 @@
-import { useParams, Link } from 'react-router-dom';
+import { useState } from 'react';
 import { PlayCircle, CheckCircle, ChevronLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { mockCourses } from '../data/mockData';
+import Progress from '../components/Progress';
 import './LearningDashboard.css';
 
 const LearningDashboard = () => {
-  const { id } = useParams();
-  const course = mockCourses.find(c => c.id === id) || mockCourses[0];
+  const course = mockCourses[0];
+  const [activeLesson, setActiveLesson] = useState(course.lessons[0].id);
 
   return (
-    <div className="learning-dashboard">
-      <div className="learning-header glass-panel">
-        <Link to={`/course/${course.id}`} className="back-link">
-          <ChevronLeft size={20} /> Back to Course
-        </Link>
-        <h2>{course.title}</h2>
-        <div className="progress-bar-container">
-          <div className="progress-fill" style={{ width: '33%' }}></div>
-        </div>
-        <div className="progress-text">1 of 3 completed</div>
-      </div>
+    <div className="player-page">
+      <nav className="player-floating-nav">
+         <Link to="/learning" className="back-link"><ChevronLeft size={20}/> Back to Dashboard</Link>
+         <span className="player-course-title">{course.title}</span>
+         <div className="player-nav-right">
+            <Progress value={64} total={100} />
+         </div>
+      </nav>
 
-      <div className="learning-body">
-        <div className="video-section">
-          <div className="video-player">
-            {/* Mock Video Placeholder */}
-            <div className="mock-video-content">
-              <PlayCircle size={64} className="mock-play" />
-              <p>Lesson Video Running: {course.lessons[0].title}</p>
+      <div className="player-container">
+        <main className="video-section">
+          <div className="video-player-wrapper">
+            {/* Tonal overlay placeholder since we don't have actual video files */}
+            <div className="video-placeholder">
+               <img src={course.thumbnail} alt="Video Thumbnail" />
+               <div className="play-button-overlay">
+                  <PlayCircle size={64} />
+               </div>
             </div>
           </div>
-          <div className="lesson-overview">
-            <h2>{course.lessons[0].title}</h2>
-            <p className="instructor-badge">Instructor: {course.instructor}</p>
-            <p className="lesson-desc">
-              In this module, we will explore the core concepts of this subject. You will learn the theoretical foundations and follow along with practical examples to build real-world competency.
-            </p>
+          <div className="video-details">
+             <h1 className="display-font">{course.lessons.find(l => l.id === activeLesson)?.title || 'Lesson Title'}</h1>
+             <p className="lesson-description">In this module, we dissect the core methodologies required for comprehensive analysis. Ensure you have reviewed the supplementary materials before proceeding.</p>
           </div>
-        </div>
+        </main>
 
-        <div className="sidebar-lessons glass-panel">
-          <h3>Course Content</h3>
-          <div className="lessons-list">
-            {course.lessons.map((lesson, idx) => (
-              <div 
+        <aside className="playlist-sidebar">
+          <h3 className="playlist-header">Course Overview</h3>
+          <div className="playlist-lessons">
+            {course.lessons?.map((lesson, idx) => (
+              <button 
                 key={lesson.id} 
-                className={`sidebar-lesson-item ${idx === 0 ? 'active' : ''}`}
+                className={`playlist-item ${activeLesson === lesson.id ? 'active' : ''} ${idx === 0 ? 'completed' : ''}`}
+                onClick={() => setActiveLesson(lesson.id)}
               >
-                <div className="lesson-status">
-                  {idx === 0 ? <PlayCircle size={18} className="active-icon" /> : <CheckCircle size={18} className={idx < 0 ? 'completed-icon' : 'pending-icon'} />}
+                <div className="playlist-item-icon">
+                   {idx === 0 ? <CheckCircle size={18} /> : <PlayCircle size={18} />}
                 </div>
-                <div className="lesson-content-text">
+                <div className="playlist-item-content">
                   <h4>{idx + 1}. {lesson.title}</h4>
-                  <span className="lesson-dur">{lesson.duration}</span>
+                  <span>{lesson.duration}</span>
                 </div>
-              </div>
+              </button>
             ))}
+             <button className="playlist-item locked">
+                <div className="playlist-item-icon"><PlayCircle size={18} /></div>
+                <div className="playlist-item-content">
+                  <h4>4. Advanced Mechanics</h4>
+                  <span>35:00</span>
+                </div>
+              </button>
+             <button className="playlist-item locked">
+                <div className="playlist-item-icon"><PlayCircle size={18} /></div>
+                <div className="playlist-item-content">
+                  <h4>5. Final Synthesis Project</h4>
+                  <span>1:20:00</span>
+                </div>
+              </button>
           </div>
-        </div>
+        </aside>
       </div>
     </div>
   );
